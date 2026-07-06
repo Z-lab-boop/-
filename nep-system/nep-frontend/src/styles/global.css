@@ -1,81 +1,431 @@
-* {
-  box-sizing: border-box;
+:root {
+  --nep-ink: #10231f;
+  --nep-forest: #1f6b4f;
+  --nep-moss: #7aa95c;
+  --nep-mist: #eef7f1;
+  --nep-aqi-amber: #f0a33a;
+  --nep-alert: #d94c3d;
+  --nep-screen: #071b24;
+  --nep-cyan: #5dd6d6;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f5f7fa;
+  background: linear-gradient(135deg, #eef7f1 0%, #f5f7fa 52%, #edf5ff 100%);
   color: #1f2937;
 }
 
-.page {
-  min-height: 100vh;
-  padding: 24px;
-}
-
-.welcome-card {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.card-header {
+.page { min-height: 100vh; padding: 24px; }
+.home-page {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 18px;
-  font-weight: 600;
+  position: relative;
+  overflow: hidden;
 }
-
-.card-header i {
-  color: #2f855a;
+.home-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.18; /* 背景图片透明度，防止影响内容可读性 */
+  z-index: 0;
 }
-
-.entry-row {
-  margin-top: 20px;
+.home-page > * {
+  position: relative;
+  z-index: 1;
 }
-
+.welcome-card {
+  width: min(1000px, 100%); /* 宽度从 1180px 缩减至 1000px */
+  margin: 0 auto;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(16, 35, 31, 0.08) !important;
+}
+.welcome-card .el-card__header {
+  padding: 30px 40px 20px !important;
+}
+.welcome-card .el-card__body {
+  padding: 40px 40px 50px !important; /* 增大上下内边距，实现纵向拉长（高度增加）效果 */
+}
+.home-hero, .role-header, .list-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* 首页 Hero 和角色标语样式 */
+.title-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+}
+.title-icon {
+  font-size: 26px;
+  color: var(--nep-forest);
+  margin-top: 3px; /* 纵向微调以与标题文本第一行完美对齐 */
+}
+.hero-title {
+  margin: 0 !important;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--nep-ink);
+}
+.home-slogan {
+  margin: 22px 0 0;
+  font-size: 14.5px;
+  color: #4a7c6b;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.role-header h1 { margin: 6px 0 2px; color: var(--nep-ink); }
+.home-hero p { margin: 0; color: #64748b; }
+.role-header p {
+  margin: 10px 0 0 !important;
+  font-size: 13.5px;
+  color: #4a7c6b;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.role-label, .screen-kicker { color: var(--nep-forest); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; }
+.card-header { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; }
+.card-header i, .home-hero i, .list-header i { color: var(--nep-forest); }
+.entry-row { margin-top: 20px; }
 .entry-card {
-  min-height: 150px;
+  height: 100%;
   margin-bottom: 16px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
-
+.entry-card .el-card__body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 10px 24px;
+}
 .entry-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 20px 40px rgba(31, 107, 79, 0.16);
 }
+.entry-card i { font-size: 50px; color: var(--nep-forest); background: var(--nep-mist); 
+  width: 100px; height: 100px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s ease; }
+.entry-card:hover i { background: var(--nep-forest); color: #ffffff; transform: scale(1.08) rotate(5deg); }
+.entry-card h3 { margin: 16px 0 0; font-size: 15px; font-weight: 700; color: var(--nep-ink); white-space: nowrap; }
+.entry-card p { margin: 8px 0 0; color: #64748b; line-height: 1.6; font-size: 13px; }
+.entry-card p:empty { display: none; }
+.trace-line { height: 4px; width: 44px; margin-top: 20px; border-radius: 999px; background: linear-gradient(90deg, var(--nep-forest), var(--nep-cyan), var(--nep-aqi-amber)); transition: width 0.3s ease; }
+.entry-card:hover .trace-line { width: 72px; }
 
-.entry-card i {
-  font-size: 28px;
-  color: #409eff;
+.role-page {
+  background: linear-gradient(135deg, #eef7f1 0%, #f7fbff 100%);
+  position: relative;
+  z-index: 1;
 }
-
-.entry-card h3 {
-  margin: 12px 0 8px;
+.role-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16; /* 16% 优雅半透明度，保证文字辨识度 */
+  z-index: -1;
+  pointer-events: none;
 }
-
-.entry-card p {
-  margin: 0;
-  color: #64748b;
+.role-shell {
+  width: min(1000px, 100%); /* 宽度由原来的 1320px 缩减至 1000px */
+  min-height: 580px;        /* 设置最小高度，使纵向整体拉长 */
+  margin: 0 auto;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(16, 35, 31, 0.05) !important;
 }
+/* 管理端（NEPM）含有侧边栏菜单加表格，单独拉宽以获得更好的文字展示空间 */
+.nepm-shell .role-shell {
+  width: min(1360px, 100%) !important;
+}
+.role-shell .el-card__header {
+  padding: 30px 40px 20px !important;
+}
+.role-shell .el-card__body {
+  padding: 40px 24px 50px !important;
+}
+.role-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.module-tabs { margin-top: 4px; }
+.login-panel, .form-card { max-width: 480px; margin: 0 auto; }
+.full-button { width: 100%; }
+.region-selector, .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.region-selector { width: 100%; }
+.region-selector .el-select { width: min(260px, 100%); }
+.toolbar .el-select { width: 180px; }
+.form-actions { margin-top: 18px; }
+.pagination { justify-content: flex-end; margin-top: 16px; }
+.admin-layout { min-height: 680px; }
+.admin-menu { min-height: 100%; border-right: 0; background: #f8fafc; border-radius: 14px; padding: 10px; }
+.admin-menu i { width: 20px; margin-right: 8px; color: var(--nep-forest); }
+.assign-table { margin-top: 14px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+.stat-card span { display: block; color: #64748b; }
+.stat-card strong { display: block; margin-top: 8px; font-size: 28px; color: var(--nep-forest); }
+.stat-card.danger strong { color: var(--nep-alert); }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.chart-box { width: 100%; height: 320px; }
 
 .screen-page {
   min-height: 100vh;
   padding: 24px;
   color: #dbeafe;
-  background: radial-gradient(circle at top, #123a64 0%, #071427 52%, #020617 100%);
+  background:
+    linear-gradient(rgba(93, 214, 214, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 214, 214, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at top, #0f2e4b 0%, #061821 60%, #01060b 100%);
+  background-size: 30px 30px, 30px 30px, auto;
+  position: relative;
+  z-index: 1;
+}
+.screen-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15; /* 15% 优雅半透明度，与暗色星空网格完美交融 */
+  z-index: -1;
+  pointer-events: none;
+}
+/* 可视化大屏容器（居中浮动玻璃卡片，留出外围背景边框） */
+.screen-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 30px 30px;
+  border: 1px solid rgba(93, 214, 214, 0.22);
+  border-radius: 24px;
+  background: rgba(6, 22, 33, 0.22); /* 降低不透明度至 22%，展现背景图 */
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(93, 214, 214, 0.05);
+  backdrop-filter: none; /* 移除高斯模糊，使背景图清晰可辨 */
+}
+.screen-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(93, 214, 214, 0.16);
+  position: relative;
+}
+.screen-topbar::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 240px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nep-cyan), transparent);
+  box-shadow: 0 0 8px rgba(93, 214, 214, 0.8);
+}
+.screen-topbar h1 { margin: 6px 0 0; font-size: 26px; color: #e8fcff; text-shadow: 0 0 16px rgba(93, 214, 214, 0.5); }
+.screen-kicker { color: var(--nep-cyan); font-weight: 900; font-size: 11px; }
+.screen-meta { display: flex; align-items: center; gap: 12px; color: #9bd3df; }
+.screen-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+.screen-kpi, .screen-panel {
+  border: 1px solid rgba(93, 214, 214, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(12, 42, 54, 0.4), rgba(5, 18, 27, 0.3)); /* 同样调低卡片背景的透明度 */
+  box-shadow: inset 0 0 20px rgba(93, 214, 214, 0.04), 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: none; /* 移除内部模糊以防止叠加变浑浊 */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.screen-kpi:hover, .screen-panel:hover {
+  transform: translateY(-2px);
+  border-color: rgba(93, 214, 214, 0.4);
+  box-shadow: inset 0 0 20px rgba(93, 214, 214, 0.08), 0 15px 35px rgba(93, 214, 214, 0.12);
+}
+.screen-kpi { padding: 16px 22px; }
+.screen-kpi span { display: block; color: #75a8b5; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; }
+.screen-kpi strong { display: block; margin-top: 6px; font-size: 34px; color: var(--nep-cyan); font-family: 'Outfit', Consolas, monospace; font-weight: 800; text-shadow: 0 0 12px rgba(93, 214, 214, 0.5); }
+.screen-kpi.danger strong { color: #ff6b6b; text-shadow: 0 0 12px rgba(255, 107, 107, 0.5); }
+.screen-grid { display: grid; grid-template-columns: 1.25fr 1.05fr 1fr; grid-auto-rows: 290px; gap: 14px; }
+.screen-panel { padding: 16px; min-width: 0; }
+.screen-panel-main { grid-row: span 2; }
+.panel-title { display: flex; align-items: center; gap: 8px; height: 28px; color: #e8fcff; font-weight: 700; font-size: 14px; border-bottom: 1px solid rgba(93, 214, 214, 0.1); padding-bottom: 6px; margin-bottom: 12px; }
+.panel-title i { color: var(--nep-cyan); filter: drop-shadow(0 0 4px var(--nep-cyan)); }
+.screen-chart { width: 100%; height: calc(100% - 28px); }
+.screen-chart.large { height: calc(100% - 28px); }
+
+@media (max-width: 960px) {
+  .page { padding: 14px; }
+  .home-hero, .role-header, .list-header, .screen-topbar { align-items: flex-start; flex-direction: column; }
+  .stat-grid, .screen-kpis, .chart-grid, .screen-grid { grid-template-columns: 1fr; }
+  .admin-layout { display: block; }
+  .admin-layout .el-aside { width: 100% !important; margin-bottom: 14px; }
+  .screen-grid { grid-auto-rows: 320px; }
+  .screen-panel-main { grid-row: span 1; }
+  .region-selector .el-select { width: 100%; }
 }
 
-.screen-header {
-  text-align: center;
+/* ==========================================
+   高级交互设计优化 (第一点 & 第二点)
+   ========================================== */
+
+/* 1. 表单输入框聚焦与悬停森林绿发光微光 */
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--nep-forest) inset !important;
+}
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--nep-forest) inset, 0 0 8px rgba(31, 107, 79, 0.28) !important;
+}
+.el-textarea__inner:hover {
+  border-color: var(--nep-forest) !important;
+}
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--nep-forest) inset, 0 0 8px rgba(31, 107, 79, 0.28) !important;
+  border-color: var(--nep-forest) !important;
+}
+.el-select .el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--nep-forest) inset, 0 0 8px rgba(31, 107, 79, 0.28) !important;
+}
+.el-select .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--nep-forest) inset, 0 0 8px rgba(31, 107, 79, 0.28) !important;
 }
 
-.chart-placeholder {
+/* Element Plus Tab 导航激活态改用环保品牌色 */
+.el-tabs__item.is-active {
+  color: var(--nep-forest) !important;
+}
+.el-tabs__item:hover {
+  color: var(--nep-forest) !important;
+}
+.el-tabs__active-bar {
+  background-color: var(--nep-forest) !important;
+}
+
+/* 2. 平滑淡入淡出+高度滑起转场动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 作用于 Element Plus 所有 Tab 面板切换 */
+.el-tab-pane {
+  animation: fadeInUp 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+/* 作用于后台管理（NEPM）左右菜单栏的内容切换 */
+.admin-layout section {
+  animation: fadeInUp 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+/* ==========================================
+   高级交互设计优化 (第三点)
+   ========================================== */
+
+/* 1. 全局按钮物理点击按压反馈与过渡 */
+.el-button {
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.el-button:active {
+  transform: scale(0.95) !important; /* 按压瞬间微弱缩小 */
+}
+
+/* 2. 各类型按钮悬停呼吸灯投影光晕 */
+.el-button--primary:hover:not(.is-link) {
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.35) !important;
+}
+.el-button--success:hover:not(.is-link) {
+  box-shadow: 0 4px 12px rgba(31, 107, 79, 0.35) !important;
+}
+.el-button--danger:hover:not(.is-link) {
+  box-shadow: 0 4px 12px rgba(217, 76, 61, 0.35) !important;
+}
+.el-button--warning:hover:not(.is-link) {
+  box-shadow: 0 4px 12px rgba(240, 163, 58, 0.35) !important;
+}
+
+/* 3. 表格内操作栏链接按钮（详情、指派等）悬停滑动下划线动画 */
+.el-table .el-button.is-link {
+  position: relative;
+  padding: 2px 0 !important;
+  margin: 0 6px !important;
+  overflow: visible;
+}
+.el-table .el-button.is-link:hover {
+  text-decoration: none !important;
+}
+.el-table .el-button.is-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background-color: currentColor; /* 与链接文字本身的颜色保持一致 */
+  transition: width 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), left 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.el-table .el-button.is-link:hover::after {
   width: 100%;
-  height: 420px;
-  margin-top: 24px;
-  border: 1px solid rgba(147, 197, 253, 0.35);
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.5);
+  left: 0;
+}
+
+/* 4. 首页“打开可视化大屏”按钮专属美化 */
+.screen-link-btn {
+  background-color: var(--nep-forest) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important; /* 胶囊圆角 */
+  padding: 10px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(31, 107, 79, 0.28) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.screen-link-btn i {
+  margin-right: 6px;
+  color: #ffffff !important;
+  transition: transform 0.25s ease;
+}
+.screen-link-btn:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 6px 20px rgba(31, 107, 79, 0.42) !important;
+  background-color: #278562 !important; /* 悬浮时微弱变亮 */
+}
+.screen-link-btn:hover i {
+  transform: translateX(2px) scale(1.1); /* 图标微动效 */
+}
+.screen-link-btn:active {
+  transform: translateY(0) scale(0.96) !important;
+}
+
+/* 5. 紧凑型表单定制样式（针对字段较多的表单，如注册） */
+.compact-form .el-form-item {
+  margin-bottom: 12px !important;
+}
+.compact-form .el-form-item__label {
+  padding-bottom: 2px !important;
+  line-height: 1.4 !important;
 }

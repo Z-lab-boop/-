@@ -1,0 +1,14 @@
+.DS_Store
+.Rhistory
+.idea/
+
+*.log
+*.tmp
+*.inspect.ndjson
+
+nep-frontend/node_modules/
+nep-frontend/dist/
+nep-backend/target/
+
+.env
+.env.*

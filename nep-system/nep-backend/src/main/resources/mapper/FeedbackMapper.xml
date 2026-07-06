@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neusoft.nep.mapper.FeedbackMapper">
+    <sql id="feedbackSelect">
+        select f.id,
+               f.supervisor_id,
+               s.real_name as supervisor_name,
+               s.phone as supervisor_phone,
+               f.province,
+               f.city,
+               f.detail_address,
+               f.estimate_aqi_level,
+               f.air_desc,
+               f.status,
+               f.grid_worker_id,
+               gw.name as grid_worker_name,
+               f.assign_time,
+               f.create_time
+        from t_feedback f
+        left join t_supervisor s on f.supervisor_id = s.id
+        left join t_grid_worker gw on f.grid_worker_id = gw.id
+    </sql>
+
+    <select id="selectFeedbackPage" resultType="com.neusoft.nep.vo.FeedbackVO">
+        <include refid="feedbackSelect" />
+        <where>
+            <if test="province != null and province != ''">and f.province = #{province}</if>
+            <if test="city != null and city != ''">and f.city = #{city}</if>
+            <if test="status != null">and f.status = #{status}</if>
+        </where>
+        order by f.create_time desc
+    </select>
+
+    <select id="selectFeedbackDetail" resultType="com.neusoft.nep.vo.FeedbackVO">
+        <include refid="feedbackSelect" />
+        where f.id = #{id}
+    </select>
+
+    <select id="selectMyFeedback" resultType="com.neusoft.nep.vo.FeedbackVO">
+        <include refid="feedbackSelect" />
+        where f.supervisor_id = #{supervisorId}
+        order by f.create_time desc
+    </select>
+
+    <select id="selectWorkerTasks" resultType="com.neusoft.nep.vo.FeedbackVO">
+        <include refid="feedbackSelect" />
+        where f.grid_worker_id = #{gridWorkerId} and f.status = 1
+        order by f.assign_time desc
+    </select>
+</mapper>

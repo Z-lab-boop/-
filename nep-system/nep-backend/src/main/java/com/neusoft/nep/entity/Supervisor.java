@@ -1,0 +1,20 @@
+package com.neusoft.nep.entity;
+
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@TableName("t_supervisor")
+public class Supervisor {
+    @TableId(type = IdType.AUTO)
+    private Long id;
+    private String phone;
+    private String password;
+    private String realName;
+    private Integer age;
+    private String gender;
+    private LocalDateTime createTime;
+}
