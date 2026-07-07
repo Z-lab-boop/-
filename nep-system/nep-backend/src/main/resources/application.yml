@@ -1,6 +1,6 @@
 server:
   # 后端服务端口，前端开发服务器会代理到 http://localhost:8081/api
-  port: 8081
+  port: ${SERVER_PORT:8081}
   servlet:
     # 统一 REST 前缀；Controller 中不要重复写 /api
     context-path: /api
@@ -9,11 +9,12 @@ spring:
   application:
     name: nep-backend
   datasource:
-    # MySQL 8.x 连接配置；用 Navicat 建库 nep_system 后按本机账号修改 username/password
+    # 本地使用默认值；腾讯云通过 DB_URL、DB_USERNAME、DB_PASSWORD 覆盖。
+    # characterEncoding 必须使用 Java 字符集名称 UTF-8，不能填写 MySQL 字符集名称 utf8mb4。
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/nep_system?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: root
-    password: 123456
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/nep_system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
@@ -30,7 +31,8 @@ mybatis-plus:
 
 nep:
   cors:
-    # Vite dev server 默认端口
+    # 生产环境若前后端不同源，设置 CORS_ALLOWED_ORIGIN，例如 http://公网IP:5173。
+    # 使用 Nginx 将 /api 反向代理到后端时属于同源请求，不需要额外开放 CORS。
     allowed-origins:
-      - http://localhost:5173
+      - ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
       - http://127.0.0.1:5173
